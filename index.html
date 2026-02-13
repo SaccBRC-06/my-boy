@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estas viendo esto</title>
+
+    <!-- Fuente romántica -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FCA2B1;
+            background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.15), transparent 40%),
+                              radial-gradient(circle at 80% 80%, rgba(255,255,255,0.15), transparent 40%);
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            margin-top: 40px;
+            font-size: 45px;
+            text-align: center; 
+            font-family: 'Dancing Script', cursive;
+            position: relative;
+            z-index: 2;
+            animation: aparecer 1.5s ease forwards;
+        }
+
+        .contenedor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: aparecer 1.5s ease forwards;
+        }
+
+        .mensaje {
+            width: 50%;
+            font-size: 22px;
+            text-align: left;
+        }
+
+        .mensaje-derecha {
+            width: 50%;
+            font-size: 22px;
+            text-align: right;
+        }
+
+        .boton-corazones {
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            background-color: white;
+            color: #ff4d6d;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .boton-corazones:hover {
+            transform: scale(1.1);
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .imagen {
+            width: 40%;
+        }
+
+        .imagen img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.6);
+            animation: latido 2.5s infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* TÍTULO ANTES DEL VIDEO */
+        .titulo-video {
+            text-align: center;
+            font-size: 40px;
+            font-family: 'Dancing Script', cursive;
+            margin-top: 60px;
+            opacity: 0;
+            animation: aparecer 1.5s ease forwards;
+        }
+
+        video {
+            display: block;
+            margin: 40px auto;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 15px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 25px rgba(255,255,255,0.7);
+            transition: transform 0.3s ease;
+        }
+
+        video:hover {
+            transform: scale(1.03);
+        }
+
+        @keyframes aparecer {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: white;
+            transform: rotate(45deg);
+            animation: float 6s linear infinite;
+            z-index: 1;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: -10px;
+            top: 0;
+        }
+
+        @keyframes float {
+            0% {
+                bottom: -20px;
+                opacity: 1;
+                transform: translateX(0) rotate(45deg);
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: translateX(100px) rotate(45deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contenedor {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .mensaje,
+            .mensaje-derecha,
+            .imagen {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💘 Esto hecho exclusiva y únicamente para mi chico <br>lindo bello guapo precioso hermoso 💘</h1>
+
+    <div class="contenedor">
+        <div class="mensaje">
+            Este es mi regalo para ti, es la primera vez que hago algo para alguien tan especial como tú.
+            Nunca me había sentido tan enamorado de alguien. Me emociono tanto contigo que a veces me quedo sin palabras,
+            pero quiero que sepas que eres mi todo y que me encantaría compartir mi vida contigo.
+
+            <br><br>
+
+            <button class="boton-corazones" onclick="toggleCorazones()">
+                mostrar lo que siento por ti &lt;3
+            </button>
+        </div>
+
+        <div class="imagen">
+            <img src="image.jpg" alt="Imagen especial">
+        </div>
+    </div>
+
+    <div class="contenedor">
+        <div class="imagen">
+            <img src="muack.jpg" alt="Otra imagen especial">
+        </div>
+
+        <div class="mensaje-derecha">
+            Disfruto cada segundo que hacemos algo junto ya sea ver una pelicula o solo hablar por mensajes me encanta y me encantaria aun más hacerlo en persona pero poco a poco lo lograremos eres mi chico lindo y me siento orgulloso de lo que somos y como vamos nuestro camino junto te adoro y quiero que nunca lo olvides
+        </div>
+    </div>
+
+    <!-- TEXTO GRANDE ANTES DEL VIDEO -->
+    <h2 class="titulo-video">✨ Aquí te presento tu regalo ✨</h2>
+
+    <video controls>
+        <source src="ilove.mp4" type="video/mp4">
+        Tu navegador no soporta el video.
+    </video>
+
+    <script>
+        let intervalo = null;
+        let activos = false;
+
+        function crearCorazon() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        function toggleCorazones() {
+            const boton = document.querySelector(".boton-corazones");
+
+            if (!activos) {
+                intervalo = setInterval(crearCorazon, 300);
+                boton.textContent = "pium piums";
+                activos = true;
+            } else {
+                clearInterval(intervalo);
+                boton.textContent = "mostrar lo que siento por ti <3";
+                activos = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
