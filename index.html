@@ -29,29 +29,6 @@
             animation: aparecer 1.5s ease forwards;
         }
 
-        /* BOTÓN ESCUCHAR DE FONDO */
-        .boton-musica {
-            display: block;
-            margin: 20px auto;
-            padding: 12px 30px;
-            font-size: 18px;
-            border: none;
-            border-radius: 25px;
-            background-color: white;
-            color: #ff4d6d;
-            cursor: pointer;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            position: relative;
-            z-index: 2;
-        }
-
-        .boton-musica:hover {
-            transform: scale(1.1);
-            background-color: #ff4d6d;
-            color: white;
-        }
-
         .contenedor {
             display: flex;
             justify-content: center;
@@ -114,6 +91,7 @@
             50% { transform: scale(1.05); }
         }
 
+        /* TÍTULO ANTES DEL VIDEO */
         .titulo-video {
             text-align: center;
             font-size: 40px;
@@ -208,12 +186,79 @@
 
     <h1>💘 Esto hecho exclusiva y únicamente para mi chico <br>lindo bello guapo precioso hermoso 💘</h1>
 
-    <!-- BOTÓN NUEVO -->
-    <a href="https://youtu.be/q5oaJ8JegAs?si=wam-Rc0zIrpbHI8h" target="_blank">
-        <button class="boton-musica">🎶 Escuchar de fondo</button>
-    </a>
+    <div class="contenedor">
+        <div class="mensaje">
+            Este es mi regalo para ti, es la primera vez que hago algo para alguien tan especial como tú.
+            Nunca me había sentido tan enamorado de alguien. Me emociono tanto contigo que a veces me quedo sin palabras,
+            pero quiero que sepas que eres mi todo y que me encantaría compartir mi vida contigo.
+
+            <br><br>
+
+            <button class="boton-corazones" onclick="toggleCorazones()">
+                mostrar lo que siento por ti &lt;3
+            </button>
+        </div>
+
+        <div class="imagen">
+            <img src="image.jpg" alt="Imagen especial">
+        </div>
+    </div>
+
+    <div class="contenedor">
+        <div class="imagen">
+            <img src="muack.jpg" alt="Otra imagen especial">
+        </div>
+
+        <div class="mensaje-derecha">
+            Disfruto cada segundo que hacemos algo junto ya sea ver una pelicula o solo hablar por mensajes me encanta y me encantaria aun más hacerlo en persona pero poco a poco lo lograremos eres mi chico lindo y me siento orgulloso de lo que somos y como vamos nuestro camino junto te adoro y quiero que nunca lo olvides
+        </div>
+    </div>
+
+    <!-- TEXTO GRANDE ANTES DEL VIDEO -->
+    <h2 class="titulo-video">✨ Aquí te presento tu regalo ✨</h2>
+
+    <video controls>
+        <source src="ilove.mp4" type="video/mp4">
+        Tu navegador no soporta el video.
+    </video>
+
+    <script>
+        let intervalo = null;
+        let activos = false;
+
+        function crearCorazon() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        function toggleCorazones() {
+            const boton = document.querySelector(".boton-corazones");
+
+            if (!activos) {
+                intervalo = setInterval(crearCorazon, 300);
+                boton.textContent = "pium piums";
+                activos = true;
+            } else {
+                clearInterval(intervalo);
+                boton.textContent = "mostrar lo que siento por ti <3";
+                activos = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
 
     <!-- TODO TU CONTENIDO RESTANTE SE MANTIENE IGUAL -->
 
 </body>
 </html>
+
